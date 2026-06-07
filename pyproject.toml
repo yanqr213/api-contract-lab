@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "api-contract-lab"
+version = "0.1.0"
+description = "Local-first OpenAPI/HTTP API contract testing CLI with JSON and Markdown reports."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [
+  { name = "API Contract Lab Contributors" }
+]
+keywords = ["api", "contract-testing", "openapi", "http", "qa", "cli"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Internet :: WWW/HTTP",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: Software Development :: Testing",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/yanqr213/api-contract-lab"
+Repository = "https://github.com/yanqr213/api-contract-lab"
+Issues = "https://github.com/yanqr213/api-contract-lab/issues"
+
+[project.scripts]
+api-contract-lab = "api_contract_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

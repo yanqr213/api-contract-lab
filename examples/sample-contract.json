@@ -1,0 +1,58 @@
+{
+  "$schema": "../schemas/contract.schema.json",
+  "version": "1",
+  "name": "sample-api-contract",
+  "base_url": "http://127.0.0.1:18080",
+  "headers": {
+    "User-Agent": "api-contract-lab-example"
+  },
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "health endpoint returns service status",
+      "request": {
+        "method": "GET",
+        "path": "/health"
+      },
+      "expect_status": 200,
+      "assertions": [
+        { "type": "json_path_equals", "path": "$.ok", "expected": true },
+        { "type": "json_path_equals", "path": "$.service", "expected": "sample-api" },
+        { "type": "header_equals", "field": "content-type", "expected": "application/json; charset=utf-8" }
+      ]
+    },
+    {
+      "name": "user endpoint exposes stable example identity",
+      "request": {
+        "method": "GET",
+        "path": "/users/1"
+      },
+      "expect_status": 200,
+      "assertions": [
+        { "type": "json_path_equals", "path": "$.id", "expected": 1 },
+        { "type": "json_path_type", "path": "$.name", "expected": "string" },
+        { "type": "json_path_equals", "path": "$.roles[0]", "expected": "admin" }
+      ]
+    },
+    {
+      "name": "echo endpoint accepts JSON payloads",
+      "request": {
+        "method": "POST",
+        "path": "/echo",
+        "headers": {
+          "X-Contract-Case": "echo"
+        },
+        "body": {
+          "message": "hello contract",
+          "count": 2
+        }
+      },
+      "expect_status": 201,
+      "assertions": [
+        { "type": "json_path_equals", "path": "$.received.message", "expected": "hello contract" },
+        { "type": "json_path_equals", "path": "$.received.count", "expected": 2 },
+        { "type": "body_contains", "expected": "echo created" }
+      ]
+    }
+  ]
+}

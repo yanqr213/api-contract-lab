@@ -1,0 +1,19 @@
+{
+  "version": "1",
+  "name": "sample-api-failing-contract",
+  "base_url": "http://127.0.0.1:18080",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "intentional failure for report preview",
+      "request": {
+        "method": "GET",
+        "path": "/health"
+      },
+      "expect_status": 200,
+      "assertions": [
+        { "type": "json_path_equals", "path": "$.service", "expected": "wrong-service" }
+      ]
+    }
+  ]
+}
